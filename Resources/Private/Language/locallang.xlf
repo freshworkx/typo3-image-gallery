@@ -12,6 +12,9 @@
 			<trans-unit id="elemente">
 				<source>%1$d elements</source>
 			</trans-unit>
+			<trans-unit id="galleryNotFound">
+				<source>Gallery not found</source>
+			</trans-unit>
 			<trans-unit id="decimalSeparator">
 				<source>.</source>
 			</trans-unit>
