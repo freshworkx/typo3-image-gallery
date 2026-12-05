@@ -211,13 +211,11 @@ class GalleryController extends ActionController
 
     protected function getCurrentPageNumber(): int
     {
-        $currentPageNumber = 1;
-
         if ($this->request->hasArgument('currentPageNumber')) {
-            $currentPageNumber = (int)$this->request->getArgument('currentPageNumber');
+            return (int)$this->request->getArgument('currentPageNumber');
         }
 
-        return $currentPageNumber;
+        return 1;
     }
 
     /**

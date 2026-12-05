@@ -37,14 +37,10 @@ final class GalleryControllerTest extends TestCase
     {
         parent::setUp();
 
-        $fileCollectionRepositoryMock = $this->createMock(FileCollectionRepository::class);
-        $fileRepositoryMock = $this->createMock(FileRepository::class);
-        $loggerMock = $this->createMock(LoggerInterface::class);
-
         $this->subject = new GalleryController(
-            $fileCollectionRepositoryMock,
-            $fileRepositoryMock,
-            $loggerMock
+            $this->createStub(FileCollectionRepository::class),
+            $this->createStub(FileRepository::class),
+            $this->createStub(LoggerInterface::class)
         );
     }
 
