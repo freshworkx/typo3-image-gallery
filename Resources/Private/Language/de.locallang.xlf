@@ -15,6 +15,10 @@
 			    <source>%1$d elements</source>
 				<target>%1$d Elemente</target>
 			</trans-unit>
+			<trans-unit id="galleryNotFound" approved="yes">
+				<source>Gallery not found</source>
+				<target>Galerie nicht gefunden</target>
+			</trans-unit>
 			<trans-unit id="decimalSeparator" approved="yes">
 			    <source>.</source>
 				<target>,</target>

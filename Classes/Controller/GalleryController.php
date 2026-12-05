@@ -77,7 +77,7 @@ class GalleryController extends ActionController
         $currentPageNumber = $this->getCurrentPageNumber();
         $collectionInfo = $this->getCollectionInfo($identifier, true);
 
-        [$paginator, $pagination] = $this->getPagination($collectionInfo['items'], $currentPageNumber);
+        [$paginator, $pagination] = $this->getPagination($collectionInfo['items'] ?? [], $currentPageNumber);
 
         $viewVariables = [
             'fileCollection' => $collectionInfo,
@@ -101,7 +101,7 @@ class GalleryController extends ActionController
         $currentPageNumber = $this->getCurrentPageNumber();
         $collectionInfo = $this->getCollectionInfo($identifier, true);
 
-        [$paginator, $pagination] = $this->getPagination($collectionInfo['items'], $currentPageNumber);
+        [$paginator, $pagination] = $this->getPagination($collectionInfo['items'] ?? [], $currentPageNumber);
 
         $viewVariables = [
             'fileCollection' => $collectionInfo,

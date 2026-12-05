@@ -1,5 +1,6 @@
 <html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
 
+<f:if condition="{fileCollection}">
     <div class="row">
         <div class="col-sm-12">
             <h2 class="c-gallery__title">{fileCollection.title}</h2>
@@ -59,5 +60,9 @@
             </f:for>
         </figure>
     </div>
+</f:if>
+<f:if condition="!{fileCollection}">
+    <p class="c-gallery__not-found"><f:translate key="galleryNotFound"/></p>
+</f:if>
 
 </html>
