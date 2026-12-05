@@ -107,9 +107,8 @@ class FlexFormMigrationWizard implements UpgradeWizardInterface, ChattyInterface
             // convert array back to flexForm
             $plugin['pi_flexform'] =  $this->flexFormTools->flexArray2Xml($flexFormArray);
             return $plugin;
-        } else {
-            throw new \Exception('xml2array() parsing error for plugin ' . $plugin['uid'], 1741701932);
         }
+        throw new \Exception('xml2array() parsing error for plugin ' . $plugin['uid'], 1741701932);
     }
 
     /**

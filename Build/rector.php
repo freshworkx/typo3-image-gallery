@@ -2,10 +2,9 @@
 
 declare(strict_types=1);
 
+use Rector\CodeQuality\Rector\Expression\InlineIfToExplicitIfRector;
 use Rector\Config\RectorConfig;
 use Rector\PHPUnit\Set\PHPUnitSetList;
-use Rector\Set\ValueObject\LevelSetList;
-use Rector\ValueObject\PhpVersion;
 use Ssch\TYPO3Rector\Set\Typo3LevelSetList;
 
 return RectorConfig::configure()
@@ -15,12 +14,15 @@ return RectorConfig::configure()
         __DIR__ . '/../Configuration',
         __DIR__ . '/../Tests',
     ])
-    ->withPhpSets(php85: true)
-    ->withPreparedSets(true, true, true)
-    ->withSets([
-        LevelSetList::UP_TO_PHP_85,
-        Typo3LevelSetList::UP_TO_TYPO3_14,
-        PHPUnitSetList::PHPUNIT_110
+    ->withSkip([
+        // keep the TYPO3 standard guard "defined('TYPO3') || die();"
+        InlineIfToExplicitIfRector::class => [
+            __DIR__ . '/../Configuration/TCA',
+        ],
     ])
-    ->withPhpVersion(PhpVersion::PHP_82)
-;
+    ->withPhpSets(php82: true)
+    ->withPreparedSets(deadCode: true, codeQuality: true)
+    ->withSets([
+        Typo3LevelSetList::UP_TO_TYPO3_14,
+        PHPUnitSetList::COMPOSER_BASED,
+    ]);
